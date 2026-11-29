@@ -31,7 +31,7 @@ Rules for the writer:
 | 6 | in PR 2026-12-15 | BUILD | I let six AI personas argue about a stock | How Parley works, why debate beats one answer, why it is educational only, what local-first means here. | `i-let-six-ai-personas-argue-about-a-stock` |
 | 7 | queued | CAREER | From fullstack developer to tech lead: what I would tell myself ten years ago | Five honest lessons. What mattered less than I thought. | needs notes: 2 to 3 real moments |
 | 8 | in PR 2026-12-08 | POV | Code review when half the code is AI-written | What changes for the reviewer. Review intent, not syntax. Smaller PRs, stronger tests. | `code-review-when-half-the-code-is-ai-written` |
-| 9 | queued | HEALTH | Health data is not ad data | Why a migraine diary must be privacy-first. What "privacy-first" means in practice, in plain words. | |
+| 9 | in PR 2026-12-22 | HEALTH | Health data is not ad data | Why a migraine diary must be privacy-first. What "privacy-first" means in practice, in plain words. | `health-data-is-not-ad-data` |
 | 10 | queued | SHIP | Blameless incident reviews: find causes, not people | How to run one, the questions that work, how lessons become real changes. | |
 | 11 | queued | BUILD | Claude, Gmail and German paperwork | Why I built Claude Life OS. Letters, deadlines, Kündigungsfristen. Paperwork as a systems problem. | |
 | 12 | queued | POV | Can AI decide if a deploy is safe? | AI risk-scoring for releases in general terms. What signals work, where it fails, why a human stays in the loop. No employer details. | |
