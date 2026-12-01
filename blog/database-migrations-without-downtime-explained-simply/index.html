@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-downtime database migrations in four steps</title>
+<meta name="description" content="Rename a column without an outage. The expand and contract pattern in four steps, with a small PostgreSQL example and the mistakes that cause downtime.">
+<meta name="author" content="Kostiantyn Denysov">
+<meta name="keywords" content="zero downtime database migration, expand and contract pattern, PostgreSQL migration, rename column without downtime, lock_timeout, database release">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://denysov.me/blog/database-migrations-without-downtime-explained-simply/">
+<link rel="alternate" type="application/atom+xml" title="Blog · Kostiantyn Denysov" href="https://denysov.me/blog/feed.xml">
+<link rel="sitemap" type="application/xml" href="https://denysov.me/sitemap.xml">
+<link rel="me" href="https://www.linkedin.com/in/denysovkos/">
+<link rel="me" href="https://github.com/denysovkos">
+<meta name="theme-color" content="#FAF8F4">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://denysov.me/blog/database-migrations-without-downtime-explained-simply/">
+<meta property="og:site_name" content="Kostiantyn Denysov">
+<meta property="og:title" content="Database migrations without downtime, explained simply">
+<meta property="og:description" content="Rename a column without an outage. The expand and contract pattern in four steps, with a small PostgreSQL example and the mistakes that cause downtime.">
+<meta property="og:image" content="https://denysov.me/blog/database-migrations-without-downtime-explained-simply/og.png">
+<meta property="og:image:secure_url" content="https://denysov.me/blog/database-migrations-without-downtime-explained-simply/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Database migrations without downtime, explained simply, a post by Kostiantyn Denysov">
+<meta property="article:published_time" content="2026-12-01T09:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-01T09:00:00+01:00">
+<meta property="article:author" content="https://denysov.me/">
+<meta property="article:section" content="Engineering">
+<meta property="article:tag" content="Engineering">
+<meta property="article:tag" content="Databases">
+<meta property="article:tag" content="Releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Database migrations without downtime, explained simply">
+<meta name="twitter:description" content="Rename a column without an outage. The expand and contract pattern in four steps, with a small PostgreSQL example and the mistakes that cause downtime.">
+<meta name="twitter:image" content="https://denysov.me/blog/database-migrations-without-downtime-explained-simply/og.png">
+<meta name="twitter:image:alt" content="Database migrations without downtime, explained simply, a post by Kostiantyn Denysov">
+<meta name="twitter:label1" content="Reading time">
+<meta name="twitter:data1" content="4 min read">
+<meta name="twitter:label2" content="Written by">
+<meta name="twitter:data2" content="Kostiantyn Denysov">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<script>
+/* Applies a saved manual theme before first paint, flags JS for reveal styles. */
+(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/script.js" defer></script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://denysov.me/blog/database-migrations-without-downtime-explained-simply/#article",
+   "headline": "Database migrations without downtime, explained simply",
+   "alternativeHeadline": "Zero-downtime database migrations in four steps",
+   "description": "Rename a column without an outage. The expand and contract pattern in four steps, with a small PostgreSQL example and the mistakes that cause downtime.",
+   "url": "https://denysov.me/blog/database-migrations-without-downtime-explained-simply/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://denysov.me/blog/database-migrations-without-downtime-explained-simply/"
+   },
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://denysov.me/blog/database-migrations-without-downtime-explained-simply/og.png",
+    "width": 1200,
+    "height": 630
+   },
+   "datePublished": "2026-12-01T09:00:00+01:00",
+   "dateModified": "2026-12-01T09:00:00+01:00",
+   "author": {
+    "@id": "https://denysov.me/#person",
+    "name": "Kostiantyn Denysov",
+    "url": "https://denysov.me/"
+   },
+   "publisher": {
+    "@id": "https://denysov.me/#person"
+   },
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://denysov.me/blog/#blog",
+    "name": "Blog · Kostiantyn Denysov",
+    "url": "https://denysov.me/blog/"
+   },
+   "inLanguage": "en",
+   "articleSection": "Engineering",
+   "keywords": "zero downtime database migration, expand and contract pattern, PostgreSQL migration, rename column without downtime, lock_timeout, database release",
+   "wordCount": 980,
+   "timeRequired": "PT4M"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://denysov.me/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://denysov.me/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Database migrations without downtime, explained simply",
+     "item": "https://denysov.me/blog/database-migrations-without-downtime-explained-simply/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://denysov.me/#person",
+   "name": "Kostiantyn Denysov",
+   "url": "https://denysov.me/",
+   "image": "https://denysov.me/og.png",
+   "jobTitle": "Technical Lead",
+   "sameAs": [
+    "https://www.linkedin.com/in/denysovkos/",
+    "https://github.com/denysovkos"
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="blog">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="k-mark" viewBox="0 0 48 48">
+    <mask id="k-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+      <rect width="48" height="48" fill="#fff"/>
+      <rect x="12" y="10" width="6.5" height="28" fill="#000"/>
+      <polygon points="21,24 31,10 38.5,10 28.5,24 38.5,38 31,38" fill="#000"/>
+    </mask>
+    <rect width="48" height="48" rx="12" fill="var(--logo-tile)" mask="url(#k-cut)"/>
+    <rect x="36" y="8" width="4" height="4" fill="#7AA2FF"/>
+    <rect x="36" y="36" width="4" height="4" fill="#F5C542"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand" href="/">
+      <svg class="logo" aria-hidden="true"><use href="#k-mark"/></svg>
+      <span class="brand-name"><b>K. Denysov</b><span><i>&gt;_</i> technical lead</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="navlink" href="/#work">Work</a>
+      <a class="navlink" href="/#experience">Experience</a>
+      <a class="navlink" href="/#projects">Projects</a>
+      <a class="navlink is-active" href="/blog/" aria-current="true">Blog</a>
+      <a class="navlink" href="/#contact">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <button class="icon-btn theme-head" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" href="https://cal.com/kostiantyn-denysov-soycqg/15min?user=kostiantyn-denysov-soycqg&amp;overlayCalendar=true" target="_blank" rel="noopener">Book a call</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="sheet">Menu</button>
+    </div>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <a href="/#work"><span>Work</span><span class="mono muted" aria-hidden="true">01</span></a>
+    <a href="/#experience"><span>Experience</span><span class="mono muted" aria-hidden="true">03</span></a>
+    <a href="/#projects"><span>Projects</span><span class="mono muted" aria-hidden="true">04</span></a>
+    <a href="/blog/"><span>Blog</span><span class="mono muted" aria-hidden="true">07</span></a>
+    <a href="/#contact"><span>Contact</span><span class="mono muted" aria-hidden="true">08</span></a>
+    <div class="sheet-row"><span class="mono">Theme</span><button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" style="width:auto;padding:0 16px;font-family:var(--mono);font-size:13px"><span data-theme-name>Light</span></button></div>
+  </div>
+</header>
+
+<main id="main">
+  <article class="post" aria-labelledby="post-h">
+    <header class="wrap post-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">Database migrations without downtime, explained simply</li></ol></nav>
+      <p class="post-meta mono"><time datetime="2026-12-01">1 December 2026</time> · 4 min read</p>
+      <h1 class="post-title" id="post-h">Database migrations without downtime, explained simply</h1>
+      <p class="post-lede">Rename a column without an outage. The expand and contract pattern in four steps, with a small PostgreSQL example and the mistakes that cause downtime.</p>
+      <ul class="pills" aria-label="Tags"><li class="pill">Engineering</li><li class="pill">Databases</li><li class="pill">Releases</li></ul>
+    </header>
+
+    <div class="wrap post-body">
+      <aside class="toc" aria-labelledby="toc-h"><p class="toc-h mono" id="toc-h">On this page</p><ol><li><a href="#why-one-big-migration-fails">Why one big migration fails</a></li><li><a href="#step-1-expand">Step 1. Expand</a></li><li><a href="#step-2-write-to-both-then-backfill">Step 2. Write to both, then backfill</a></li><li><a href="#step-3-switch-the-reads">Step 3. Switch the reads</a></li><li><a href="#step-4-contract">Step 4. Contract</a></li><li><a href="#the-mistakes-that-cause-the-outage">The mistakes that cause the outage</a></li><li><a href="#a-small-rule-i-follow">A small rule I follow</a></li></ol></aside>
+      <div class="prose">
+<p>A schema change looks small. One line of SQL, one pull request, one green build. Then the deploy runs, the table locks, and every request that touches it waits.</p>
+<p>I work on release engineering, so I care about this a lot. Code is easy to roll back. A database is not. That is why I treat every migration as the risky part of a release.</p>
+<p>The fix is not a clever tool. It is a habit with a name: expand and contract. Some people call it parallel change, and <a href="https://martinfowler.com/bliki/ParallelChange.html" rel="noopener">Martin Fowler describes it</a> well. Here it is in four steps.</p>
+<h2 id="why-one-big-migration-fails"><a class="anchor" href="#why-one-big-migration-fails" aria-hidden="true" tabindex="-1">#</a>Why one big migration fails</h2>
+<p>Say you want to rename <code>users.name</code> to <code>users.display_name</code>. The one-step way is <code>ALTER TABLE users RENAME COLUMN name TO display_name</code>. The command is fast. The problem is the code.</p>
+<p>During a deploy, old and new versions of your app run side by side for a few minutes. The old version asks for <code>name</code>. The new version asks for <code>display_name</code>. Whatever you do to the schema, one of them breaks.</p>
+<p>So the rule is simple. Every schema must work with the code before it and the code after it. You cannot do that in one step. You need four.</p>
+<h2 id="step-1-expand"><a class="anchor" href="#step-1-expand" aria-hidden="true" tabindex="-1">#</a>Step 1. Expand</h2>
+<p>Add the new column. Do not touch the old one.</p>
+<pre><code class="language-sql">ALTER TABLE users ADD COLUMN display_name text;
+</code></pre>
+<p>This is safe. In PostgreSQL, adding a nullable column with no default is a quick change to the table definition. The old code does not know the column exists, and that is fine.</p>
+<p>Do not add a <code>NOT NULL</code> rule yet. The table is full of rows that have no value, so the rule would fail or lock the table while it checks every row.</p>
+<h2 id="step-2-write-to-both-then-backfill"><a class="anchor" href="#step-2-write-to-both-then-backfill" aria-hidden="true" tabindex="-1">#</a>Step 2. Write to both, then backfill</h2>
+<p>Now deploy code that writes to both columns. Every new or changed row gets both values. Reads still use the old column.</p>
+<p>Then fill the old rows. Do it in small batches, not in one big update.</p>
+<pre><code class="language-sql">UPDATE users
+SET display_name = name
+WHERE id IN (
+  SELECT id FROM users
+  WHERE display_name IS NULL
+  LIMIT 1000
+);
+</code></pre>
+<p>Run it in a loop until it updates zero rows. Pause a little between batches. A single update of ten million rows holds locks for a long time and floods replication. A thousand rows at a time does not.</p>
+<p>I like this step because it is dull. You can stop it, restart it, and watch it. Nothing hides inside one giant transaction.</p>
+<h2 id="step-3-switch-the-reads"><a class="anchor" href="#step-3-switch-the-reads" aria-hidden="true" tabindex="-1">#</a>Step 3. Switch the reads</h2>
+<p>Deploy code that reads <code>display_name</code>. Keep writing to both columns for now.</p>
+<p>Check the data before you go on. Count rows where the two columns differ. The count must be zero. If it is not, you found a bug in step 2 while the old column still protects you.</p>
+<p>Keep this version running for at least one full release. If something looks wrong, you roll back the code and the old column is still correct. This is the whole point of the pattern. Every step has a way back.</p>
+<h2 id="step-4-contract"><a class="anchor" href="#step-4-contract" aria-hidden="true" tabindex="-1">#</a>Step 4. Contract</h2>
+<p>Only now remove the old column. First deploy code that stops writing to <code>name</code>. Then, in a later release, drop it.</p>
+<pre><code class="language-sql">ALTER TABLE users DROP COLUMN name;
+</code></pre>
+<p>If you want the new column to be <code>NOT NULL</code>, this is the time. Check how your version of PostgreSQL does it, because a plain <code>SET NOT NULL</code> scans the whole table. The <a href="https://www.postgresql.org/docs/current/sql-altertable.html" rel="noopener">PostgreSQL docs on ALTER TABLE</a> describe the safer route with a check constraint.</p>
+<p>Notice the cost. A rename that took one line now takes three or four releases. I accept that. Boring and slow is cheaper than an outage at noon.</p>
+<h2 id="the-mistakes-that-cause-the-outage"><a class="anchor" href="#the-mistakes-that-cause-the-outage" aria-hidden="true" tabindex="-1">#</a>The mistakes that cause the outage</h2>
+<p>A small group of mistakes causes most migration outages. These are the ones I watch for.</p>
+<p>Lock queues. Many <code>ALTER TABLE</code> commands need a strong lock on the table. If a long query is running, your command waits. Every query that arrives after it waits behind it. So a fast change can freeze the app because of one slow report.</p>
+<p>Set a short <code>lock_timeout</code> so the migration gives up instead of waiting. The <a href="https://www.postgresql.org/docs/current/runtime-config-client.html" rel="noopener">PostgreSQL documentation for lock_timeout</a> explains the setting. Then retry later.</p>
+<p>Plain index creation. <code>CREATE INDEX</code> blocks writes to the table while it builds. Use <code>CREATE INDEX CONCURRENTLY</code> on a live table. It takes longer and has its own rules, which the <a href="https://www.postgresql.org/docs/current/sql-createindex.html" rel="noopener">CREATE INDEX docs</a> list. It does not stop your writes.</p>
+<p>Mixing schema and data work. A migration that changes the table and also rewrites the data runs in one transaction. Keep them apart. Change the schema in one step, move the data in another.</p>
+<p>Dropping too early. Someone sees an unused column and removes it in the same release that stops using it. Then a rollback has nothing to roll back to. Wait one release.</p>
+<!-- AUTHOR: add one real migration story from your work (no company name): what went wrong or what went well, and what you changed after it. --><h2 id="a-small-rule-i-follow"><a class="anchor" href="#a-small-rule-i-follow" aria-hidden="true" tabindex="-1">#</a>A small rule I follow</h2>
+<p>I try to keep each migration small enough that I can explain it in one sentence. &quot;Add a nullable column.&quot; &quot;Backfill 1,000 rows at a time.&quot; &quot;Drop the old column.&quot; If I need two sentences, I split it.</p>
+<p>I will say one thing against common advice. Many teams run migrations automatically at app start, and I understand why. It is simple. But a slow migration then blocks every new instance from starting, and that is a bad time to find out. I prefer to run migrations as a separate step that a person or a pipeline can watch and stop.</p>
+<p>I am not sure this is right for every team. For a small app with a small database, the simple way is fine. The pattern above matters when the table is big and the traffic is real.</p>
+<p>What is the worst migration you have run? <a href="/#contact">Tell me about it</a>.</p>
+
+      </div>
+    </div>
+
+    <footer class="wrap post-end">
+      <div class="author card">
+        <svg class="logo author-logo" aria-hidden="true"><use href="#k-mark"/></svg>
+        <div>
+          <p class="author-name">Written by <a href="/">Kostiantyn Denysov</a></p>
+          <p class="p">Technical Lead in Berlin. I write about release engineering, developer experience and building software with AI.</p>
+          <div class="author-row">
+            <a class="btn btn-primary btn-sm" href="https://cal.com/kostiantyn-denysov-soycqg/15min?user=kostiantyn-denysov-soycqg&amp;overlayCalendar=true" target="_blank" rel="noopener">Book a 15-minute call</a>
+            <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/denysovkos/" target="_blank" rel="noopener me">Follow on LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="share">
+        <span class="mono muted">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fdenysov.me%2Fblog%2Fdatabase-migrations-without-downtime-explained-simply%2F" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://x.com/intent/post?url=https%3A%2F%2Fdenysov.me%2Fblog%2Fdatabase-migrations-without-downtime-explained-simply%2F&amp;text=Database%20migrations%20without%20downtime%2C%20explained%20simply" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a>
+        <a href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fdenysov.me%2Fblog%2Fdatabase-migrations-without-downtime-explained-simply%2F&amp;t=Database%20migrations%20without%20downtime%2C%20explained%20simply" target="_blank" rel="noopener">Hacker News <span aria-hidden="true">↗</span></a>
+        <button type="button" class="contact-btn" data-share data-share-url="https://denysov.me/blog/database-migrations-without-downtime-explained-simply/" data-share-title="Database migrations without downtime, explained simply">Copy link</button>
+        <span class="share-status mono" role="status" aria-live="polite"></span>
+      </div>
+    </footer>
+  </article>
+
+  <nav class="wrap post-nav" aria-label="Older and newer posts">
+    <a class="post-nav-a" href="/blog/who-learns-to-code-when-ai-writes-the-code/" rel="prev"><span class="mono muted">← Older</span><span>Who learns to code when AI writes the code?</span></a>
+    <span></span>
+  </nav>
+
+  <section class="sec" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="sec-head"><p class="label">Keep reading</p><h2 class="h2" id="more-h">More posts</h2></div>
+      <div class="posts">
+<article class="post-card">
+  <p class="post-card-meta mono"><time datetime="2026-11-24">24 November 2026</time> · 5 min read</p>
+  <h3 class="post-card-title"><a href="/blog/who-learns-to-code-when-ai-writes-the-code/">Who learns to code when AI writes the code?</a></h3>
+  <p class="p">AI writes the easy code that junior developers used to learn on. What teams lose when nobody struggles with the basics, and what tech leads can do.</p>
+  <ul class="pills" aria-label="Tags"><li class="pill">AI</li><li class="pill">Engineering</li><li class="pill">Mentoring</li></ul>
+</article>
+<article class="post-card">
+  <p class="post-card-meta mono"><time datetime="2026-11-10">10 November 2026</time> · 4 min read</p>
+  <h3 class="post-card-title"><a href="/blog/boring-deploys-are-the-goal/">Boring deploys are the goal</a></h3>
+  <p class="p">A good release is a non-event. Here is how small batches, automation and fast rollback make deploys boring, and what that looks like on a dashboard.</p>
+  <ul class="pills" aria-label="Tags"><li class="pill">Release engineering</li><li class="pill">CI/CD</li><li class="pill">Engineering</li></ul>
+</article>
+<article class="post-card">
+  <p class="post-card-meta mono"><time datetime="2026-11-08">8 November 2026</time> · 4 min read</p>
+  <h3 class="post-card-title"><a href="/blog/building-a-side-project-with-ai/">How I build side projects with AI: 7 rules that work</a></h3>
+  <p class="p">How I build real side projects with AI coding tools, and what I recommend. Keep the scope small, write the spec first, test everything, and stay the engineer.</p>
+  <ul class="pills" aria-label="Tags"><li class="pill">AI</li><li class="pill">Side projects</li><li class="pill">Engineering</li></ul>
+</article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><div class="foot-grid">
+    <div class="foot-a"><div><p class="mono">Berlin · <span data-clock>CET</span></p><p>Europe/Berlin</p></div></div>
+    <div class="foot-b"><p><a href="/blog/feed.xml">Subscribe via RSS</a> · <a href="/">denysov.me</a></p><p class="edu">Posts are my own views, not those of my employer.</p></div>
+    <div class="foot-c"><p>Made with 💛💙 by Mr. K.</p></div>
+  </div></div>
+</footer>
+</body>
+</html>
