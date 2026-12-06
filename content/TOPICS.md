@@ -33,7 +33,7 @@ Rules for the writer:
 | 8 | in PR 2026-12-08 | POV | Code review when half the code is AI-written | What changes for the reviewer. Review intent, not syntax. Smaller PRs, stronger tests. | `code-review-when-half-the-code-is-ai-written` |
 | 9 | in PR 2026-12-22 | HEALTH | Health data is not ad data | Why a migraine diary must be privacy-first. What "privacy-first" means in practice, in plain words. | `health-data-is-not-ad-data` |
 | 10 | in PR 2026-12-29 | SHIP | Blameless incident reviews: find causes, not people | How to run one, the questions that work, how lessons become real changes. | `blameless-incident-reviews-find-causes-not-people` |
-| 11 | queued | BUILD | Claude, Gmail and German paperwork | Why I built Claude Life OS. Letters, deadlines, Kündigungsfristen. Paperwork as a systems problem. | |
+| 11 | in PR 2027-01-05 | BUILD | Claude, Gmail and German paperwork | Why I built Claude Life OS. Letters, deadlines, Kündigungsfristen. Paperwork as a systems problem. | `claude-gmail-and-german-paperwork` |
 | 12 | queued | POV | Can AI decide if a deploy is safe? | AI risk-scoring for releases in general terms. What signals work, where it fails, why a human stays in the loop. No employer details. | |
 | 13 | queued | HEALTH | Designing an app for people on their worst day | Dim mode, one-tap logging, no forms during an attack. Design for low energy and light sensitivity. | |
 | 14 | queued | SHIP | Feature flags are debt with interest | Flags help, old flags hurt. A simple rule for flag lifetime and cleanup. | |
