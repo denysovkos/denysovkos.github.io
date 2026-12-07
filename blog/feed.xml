@@ -5,10 +5,65 @@
   <id>https://denysov.me/blog/</id>
   <link rel="self" type="application/atom+xml" href="https://denysov.me/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://denysov.me/blog/"/>
-  <updated>2026-12-01T09:00:00+01:00</updated>
+  <updated>2026-12-08T09:00:00+01:00</updated>
   <author><name>Kostiantyn Denysov</name><uri>https://denysov.me/</uri></author>
   <icon>https://denysov.me/icon-192.png</icon>
   <rights>© Kostiantyn Denysov</rights>
+  <entry>
+    <title>Code review when half the code is AI-written</title>
+    <id>https://denysov.me/blog/code-review-when-half-the-code-is-ai-written/</id>
+    <link rel="alternate" type="text/html" href="https://denysov.me/blog/code-review-when-half-the-code-is-ai-written/"/>
+    <published>2026-12-08T09:00:00+01:00</published>
+    <updated>2026-12-08T09:00:00+01:00</updated>
+    <summary>AI-written diffs look clean and pass the tests, so syntax review finds little. How I review intent instead, with one small example of a bug that hides well.</summary>
+    <category term="Code review"/>
+    <category term="AI"/>
+    <category term="Engineering"/>
+    <content type="html">&lt;p&gt;AI-written code rarely has typos. The names are good, the formatting is clean, and the tests pass. So the old review comments, like &amp;quot;rename this&amp;quot; or &amp;quot;add a semicolon here&amp;quot;, mostly disappear.&lt;/p&gt;
+&lt;p&gt;The bugs do not disappear. They move to places that a quick read does not reach. Here is one small pull request that shows the problem, and the review order I think works better.&lt;/p&gt;
+&lt;h2 id=&quot;a-pull-request-that-looks-fine&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#a-pull-request-that-looks-fine&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;/a&gt;A pull request that looks fine&lt;/h2&gt;
+&lt;p&gt;This is a made-up example, but I think the pattern is common. A developer asks an AI tool to &amp;quot;make the refund check simpler&amp;quot;. Here is the function before the change.&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-js&quot;&gt;const DAY = 86_400_000 // one day in milliseconds
+
+function canRefund(order, now = Date.now()) {
+  if (order.status !== &amp;#39;paid&amp;#39;) return false
+  const days = (now - order.paidAt) / DAY
+  return days &amp;lt;= 30
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;And here is the function after the change.&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-js&quot;&gt;const DAY = 86_400_000 // one day in milliseconds
+
+const canRefund = (order, now = Date.now()) =&amp;gt;
+  now - order.paidAt &amp;lt;= 30 * DAY
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The new version is shorter. It is easier to read. The tests for the 30-day window still pass. The pull request description says &amp;quot;Simplify the refund check, no change in behaviour&amp;quot;.&lt;/p&gt;
+&lt;p&gt;But the status check is gone. An order that is already refunded now passes the check again. Nobody typed a bug. The tool removed a line that looked like noise to it.&lt;/p&gt;
+&lt;p&gt;A reviewer who reads for style approves this in ten seconds. I think that is the real risk with AI code. It looks like code from a careful senior engineer, so we review it with less care.&lt;/p&gt;
+&lt;h2 id=&quot;start-from-the-intent-not-from-the-diff&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#start-from-the-intent-not-from-the-diff&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;/a&gt;Start from the intent, not from the diff&lt;/h2&gt;
+&lt;p&gt;So change the order in which you read a pull request. Read the description and the linked task first. Ask one question. What must be true after this change that was not true before?&lt;/p&gt;
+&lt;p&gt;Only then open the diff, and compare it with that sentence. Does the code do what the description says? Does it do anything else?&lt;/p&gt;
+&lt;p&gt;The refund example fails this test at once. &amp;quot;No change in behaviour&amp;quot; is a claim. The diff changes behaviour for one kind of order. The question is not &amp;quot;is this code good?&amp;quot; The question is &amp;quot;is this code honest about what it does?&amp;quot;&lt;/p&gt;
+&lt;p&gt;The &lt;a href=&quot;https://google.github.io/eng-practices/review/reviewer/looking-for.html&quot; rel=&quot;noopener&quot;&gt;Google code review guide&lt;/a&gt; puts the design of a change first, before the details. I agree with that order, and I think AI makes it more important. The details are now the part that a machine already polished.&lt;/p&gt;
+&lt;h2 id=&quot;read-the-tests-before-the-code&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#read-the-tests-before-the-code&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;/a&gt;Read the tests before the code&lt;/h2&gt;
+&lt;p&gt;Next, read the tests. I think tests are the honest way to agree on what &amp;quot;correct&amp;quot; means. With AI code, they are also the fastest way to see what the author really checked.&lt;/p&gt;
+&lt;p&gt;In the refund example, all the tests are about dates. No test checks that a refunded order stays refunded. So the deleted line had no protection. The tool did not break a test. It found the gap between the tests.&lt;/p&gt;
+&lt;p&gt;So look for the test that is missing. A failing test is easy to see. Ask for one test for each rule that matters to the business. A rule with no test is a rule that the next prompt can delete.&lt;/p&gt;
+&lt;h2 id=&quot;look-hard-at-what-was-deleted&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#look-hard-at-what-was-deleted&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;/a&gt;Look hard at what was deleted&lt;/h2&gt;
+&lt;p&gt;Then read the red lines more slowly than the green lines.&lt;/p&gt;
+&lt;p&gt;AI tools like to &amp;quot;clean up&amp;quot;. They remove checks that look extra, merge two branches of an if, or drop an error case that seems impossible. Each change can be fine. Each change can also remove a rule that somebody added after an incident.&lt;/p&gt;
+&lt;p&gt;For every deleted condition, ask &amp;quot;why was this here?&amp;quot; If nobody knows, &lt;code&gt;git blame&lt;/code&gt; usually does. It shows who added the line and in which commit. Five minutes there is cheaper than a bad night.&lt;/p&gt;
+&lt;!-- AUTHOR: add one real moment (no company, no names) when a review caught a deleted check or a &quot;simplification&quot; that changed behaviour, if you have one. --&gt;&lt;h2 id=&quot;small-pull-requests-matter-more-now&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#small-pull-requests-matter-more-now&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;/a&gt;Small pull requests matter more now&lt;/h2&gt;
+&lt;p&gt;The last point is not new, but AI makes it urgent. AI tools write a lot of code fast. A developer can open a pull request with 1,500 lines before lunch.&lt;/p&gt;
+&lt;p&gt;Nobody reviews 1,500 lines well. People scroll, they trust the green tests, and they approve. I believe small changes are safe changes, in deploys and in reviews. A small diff is one that a tired person can still check properly.&lt;/p&gt;
+&lt;p&gt;The &lt;a href=&quot;https://dora.dev/dora-report-2025/&quot; rel=&quot;noopener&quot;&gt;2025 DORA report&lt;/a&gt; describes AI as an amplifier. It makes strong teams stronger and weak processes weaker. Review is one of those processes. If your team already approves big pull requests without reading them, AI will give you more of them.&lt;/p&gt;
+&lt;p&gt;So ask for one intent per pull request. A refactor and a feature go in separate pull requests. &amp;quot;Simplify&amp;quot; never hides inside &amp;quot;add&amp;quot;.&lt;/p&gt;
+&lt;h2 id=&quot;the-reviewer-keeps-the-responsibility&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#the-reviewer-keeps-the-responsibility&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;/a&gt;The reviewer keeps the responsibility&lt;/h2&gt;
+&lt;p&gt;I call AI a very fast junior colleague. It writes clean code, and it does not understand why your rules exist. Somebody on the team must understand that, and in a pull request that person is the reviewer.&lt;/p&gt;
+&lt;p&gt;This changes what a good review comment is. &amp;quot;Nice refactor&amp;quot; helps nobody. &amp;quot;This removes the status check, was that on purpose?&amp;quot; can save a weekend.&lt;/p&gt;
+&lt;p&gt;I wrote about the same idea from the author&amp;#39;s side in &lt;a href=&quot;https://denysov.me/blog/building-a-side-project-with-ai/&quot;&gt;how I build side projects with AI&lt;/a&gt;. If you review a lot of AI-written code, what do you look at first? &lt;a href=&quot;https://denysov.me/#contact&quot;&gt;Tell me&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <title>Database migrations without downtime, explained simply</title>
     <id>https://denysov.me/blog/database-migrations-without-downtime-explained-simply/</id>

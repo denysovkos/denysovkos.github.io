@@ -12,6 +12,7 @@
 <!-- blog:start -->
 ## Blog
 - [All posts](https://denysov.me/blog/): Short, practical posts on release engineering, developer experience, engineering leadership and building with AI. By Kostiantyn Denysov, Berlin.
+- [Code review when half the code is AI-written](https://denysov.me/blog/code-review-when-half-the-code-is-ai-written/) (2026-12-08): AI-written diffs look clean and pass the tests, so syntax review finds little. How I review intent instead, with one small example of a bug that hides well.
 - [Database migrations without downtime, explained simply](https://denysov.me/blog/database-migrations-without-downtime-explained-simply/) (2026-12-01): Rename a column without an outage. The expand and contract pattern in four steps, with a small PostgreSQL example and the mistakes that cause downtime.
 - [Who learns to code when AI writes the code?](https://denysov.me/blog/who-learns-to-code-when-ai-writes-the-code/) (2026-11-24): AI writes the easy code that junior developers used to learn on. What teams lose when nobody struggles with the basics, and what tech leads can do.
 - [HIT-6, MIDAS and MSQ-21 in plain words](https://denysov.me/blog/hit-6-midas-and-msq-21-in-plain-words/) (2026-11-17): Your neurologist may hand you three short questionnaires. Here is what HIT-6, MIDAS and MSQ measure, how they are scored, and why a diary helps.
