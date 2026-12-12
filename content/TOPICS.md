@@ -34,7 +34,7 @@ Rules for the writer:
 | 9 | in PR 2026-12-22 | HEALTH | Health data is not ad data | Why a migraine diary must be privacy-first. What "privacy-first" means in practice, in plain words. | `health-data-is-not-ad-data` |
 | 10 | in PR 2026-12-29 | SHIP | Blameless incident reviews: find causes, not people | How to run one, the questions that work, how lessons become real changes. | `blameless-incident-reviews-find-causes-not-people` |
 | 11 | in PR 2027-01-05 | BUILD | Claude, Gmail and German paperwork | Why I built Claude Life OS. Letters, deadlines, Kündigungsfristen. Paperwork as a systems problem. | `claude-gmail-and-german-paperwork` |
-| 12 | queued | POV | Can AI decide if a deploy is safe? | AI risk-scoring for releases in general terms. What signals work, where it fails, why a human stays in the loop. No employer details. | |
+| 12 | in PR 2027-01-12 | POV | Can AI decide if a deploy is safe? | AI risk-scoring for releases in general terms. What signals work, where it fails, why a human stays in the loop. No employer details. | `can-ai-decide-if-a-deploy-is-safe` |
 | 13 | queued | HEALTH | Designing an app for people on their worst day | Dim mode, one-tap logging, no forms during an attack. Design for low energy and light sensitivity. | |
 | 14 | queued | SHIP | Feature flags are debt with interest | Flags help, old flags hurt. A simple rule for flag lifetime and cleanup. | |
 | 15 | queued | CAREER | What a finance degree taught me about engineering | Trade-offs, cost, risk. How an MSc in Finance changes how I see technical decisions. | needs notes: a real example |
@@ -47,3 +47,6 @@ Rules for the writer:
 | 22 | queued | SHIP | A 1000x faster query and what was wrong before | The usual reasons for slow queries, how to find them, how to keep them fast. | needs notes: what the fix was |
 | 23 | queued | HEALTH | Why I built a migraine diary | The personal reason behind Migraine.Club. | needs notes: the real reason, only if you want it public |
 | 24 | queued | POV | Testing culture is a team habit, not a tool | How a team got about 60% fewer production bugs. Habits, not frameworks. | needs notes: what changed in the team |
+| 25 | queued | CAREER | Mentoring a junior: what I do in the first month | A plan for the first four weeks. What to explain, what to leave unsaid. | needs notes: a real mentoring moment |
+| 26 | queued | SHIP | Rollbacks are a feature: design them before the deploy | Why a rollback must be tested like any other code path. Data changes that cannot be undone. | |
+| 27 | queued | BUILD | What I got wrong with my first AI-built app | Honest mistakes: scope, prompts, tests. | needs notes: real mistakes |
