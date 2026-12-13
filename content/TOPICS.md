@@ -35,7 +35,7 @@ Rules for the writer:
 | 10 | in PR 2026-12-29 | SHIP | Blameless incident reviews: find causes, not people | How to run one, the questions that work, how lessons become real changes. | `blameless-incident-reviews-find-causes-not-people` |
 | 11 | in PR 2027-01-05 | BUILD | Claude, Gmail and German paperwork | Why I built Claude Life OS. Letters, deadlines, Kündigungsfristen. Paperwork as a systems problem. | `claude-gmail-and-german-paperwork` |
 | 12 | in PR 2027-01-12 | POV | Can AI decide if a deploy is safe? | AI risk-scoring for releases in general terms. What signals work, where it fails, why a human stays in the loop. No employer details. | `can-ai-decide-if-a-deploy-is-safe` |
-| 13 | queued | HEALTH | Designing an app for people on their worst day | Dim mode, one-tap logging, no forms during an attack. Design for low energy and light sensitivity. | |
+| 13 | in PR 2027-01-19 | HEALTH | Designing an app for people on their worst day | Dim mode, one-tap logging, no forms during an attack. Design for low energy and light sensitivity. | `designing-an-app-for-people-on-their-worst-day` |
 | 14 | queued | SHIP | Feature flags are debt with interest | Flags help, old flags hurt. A simple rule for flag lifetime and cleanup. | |
 | 15 | queued | CAREER | What a finance degree taught me about engineering | Trade-offs, cost, risk. How an MSc in Finance changes how I see technical decisions. | needs notes: a real example |
 | 16 | queued | POV | Internal tools are products. Most teams forget this | Why internal tools fail: no owner, no users talked to, no roadmap. How to treat developers as customers. | |
