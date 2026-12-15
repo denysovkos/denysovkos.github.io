@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six AI investor personas debate a stock: how Parley works</title>
+<meta name="description" content="Parley is a local-first terminal app where six AI investor personas debate a stock. Why debate beats one answer, and why it is for learning only.">
+<meta name="author" content="Kostiantyn Denysov">
+<meta name="keywords" content="AI stock debate, multi-agent debate, local-first app, terminal app, AI investor personas, Parley, LLM disagreement">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://denysov.me/blog/i-let-six-ai-personas-argue-about-a-stock/">
+<link rel="alternate" type="application/atom+xml" title="Blog · Kostiantyn Denysov" href="https://denysov.me/blog/feed.xml">
+<link rel="sitemap" type="application/xml" href="https://denysov.me/sitemap.xml">
+<link rel="me" href="https://www.linkedin.com/in/denysovkos/">
+<link rel="me" href="https://github.com/denysovkos">
+<meta name="theme-color" content="#FAF8F4">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://denysov.me/blog/i-let-six-ai-personas-argue-about-a-stock/">
+<meta property="og:site_name" content="Kostiantyn Denysov">
+<meta property="og:title" content="I let six AI personas argue about a stock">
+<meta property="og:description" content="Parley is a local-first terminal app where six AI investor personas debate a stock. Why debate beats one answer, and why it is for learning only.">
+<meta property="og:image" content="https://denysov.me/blog/i-let-six-ai-personas-argue-about-a-stock/og.png">
+<meta property="og:image:secure_url" content="https://denysov.me/blog/i-let-six-ai-personas-argue-about-a-stock/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I let six AI personas argue about a stock, a post by Kostiantyn Denysov">
+<meta property="article:published_time" content="2026-12-15T09:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-15T09:00:00+01:00">
+<meta property="article:author" content="https://denysov.me/">
+<meta property="article:section" content="Side projects">
+<meta property="article:tag" content="Side projects">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="Open source">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="I let six AI personas argue about a stock">
+<meta name="twitter:description" content="Parley is a local-first terminal app where six AI investor personas debate a stock. Why debate beats one answer, and why it is for learning only.">
+<meta name="twitter:image" content="https://denysov.me/blog/i-let-six-ai-personas-argue-about-a-stock/og.png">
+<meta name="twitter:image:alt" content="I let six AI personas argue about a stock, a post by Kostiantyn Denysov">
+<meta name="twitter:label1" content="Reading time">
+<meta name="twitter:data1" content="3 min read">
+<meta name="twitter:label2" content="Written by">
+<meta name="twitter:data2" content="Kostiantyn Denysov">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<script>
+/* Applies a saved manual theme before first paint, flags JS for reveal styles. */
+(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/script.js" defer></script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://denysov.me/blog/i-let-six-ai-personas-argue-about-a-stock/#article",
+   "headline": "I let six AI personas argue about a stock",
+   "alternativeHeadline": "Six AI investor personas debate a stock: how Parley works",
+   "description": "Parley is a local-first terminal app where six AI investor personas debate a stock. Why debate beats one answer, and why it is for learning only.",
+   "url": "https://denysov.me/blog/i-let-six-ai-personas-argue-about-a-stock/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://denysov.me/blog/i-let-six-ai-personas-argue-about-a-stock/"
+   },
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://denysov.me/blog/i-let-six-ai-personas-argue-about-a-stock/og.png",
+    "width": 1200,
+    "height": 630
+   },
+   "datePublished": "2026-12-15T09:00:00+01:00",
+   "dateModified": "2026-12-15T09:00:00+01:00",
+   "author": {
+    "@id": "https://denysov.me/#person",
+    "name": "Kostiantyn Denysov",
+    "url": "https://denysov.me/"
+   },
+   "publisher": {
+    "@id": "https://denysov.me/#person"
+   },
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://denysov.me/blog/#blog",
+    "name": "Blog · Kostiantyn Denysov",
+    "url": "https://denysov.me/blog/"
+   },
+   "inLanguage": "en",
+   "articleSection": "Side projects",
+   "keywords": "AI stock debate, multi-agent debate, local-first app, terminal app, AI investor personas, Parley, LLM disagreement",
+   "wordCount": 730,
+   "timeRequired": "PT3M"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://denysov.me/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://denysov.me/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "I let six AI personas argue about a stock",
+     "item": "https://denysov.me/blog/i-let-six-ai-personas-argue-about-a-stock/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://denysov.me/#person",
+   "name": "Kostiantyn Denysov",
+   "url": "https://denysov.me/",
+   "image": "https://denysov.me/og.png",
+   "jobTitle": "Technical Lead",
+   "sameAs": [
+    "https://www.linkedin.com/in/denysovkos/",
+    "https://github.com/denysovkos"
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="blog">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="k-mark" viewBox="0 0 48 48">
+    <mask id="k-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+      <rect width="48" height="48" fill="#fff"/>
+      <rect x="12" y="10" width="6.5" height="28" fill="#000"/>
+      <polygon points="21,24 31,10 38.5,10 28.5,24 38.5,38 31,38" fill="#000"/>
+    </mask>
+    <rect width="48" height="48" rx="12" fill="var(--logo-tile)" mask="url(#k-cut)"/>
+    <rect x="36" y="8" width="4" height="4" fill="#7AA2FF"/>
+    <rect x="36" y="36" width="4" height="4" fill="#F5C542"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand" href="/">
+      <svg class="logo" aria-hidden="true"><use href="#k-mark"/></svg>
+      <span class="brand-name"><b>K. Denysov</b><span><i>&gt;_</i> technical lead</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="navlink" href="/#work">Work</a>
+      <a class="navlink" href="/#experience">Experience</a>
+      <a class="navlink" href="/#projects">Projects</a>
+      <a class="navlink is-active" href="/blog/" aria-current="true">Blog</a>
+      <a class="navlink" href="/#contact">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <button class="icon-btn theme-head" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" href="https://cal.com/kostiantyn-denysov-soycqg/15min?user=kostiantyn-denysov-soycqg&amp;overlayCalendar=true" target="_blank" rel="noopener">Book a call</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="sheet">Menu</button>
+    </div>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <a href="/#work"><span>Work</span><span class="mono muted" aria-hidden="true">01</span></a>
+    <a href="/#experience"><span>Experience</span><span class="mono muted" aria-hidden="true">03</span></a>
+    <a href="/#projects"><span>Projects</span><span class="mono muted" aria-hidden="true">04</span></a>
+    <a href="/blog/"><span>Blog</span><span class="mono muted" aria-hidden="true">07</span></a>
+    <a href="/#contact"><span>Contact</span><span class="mono muted" aria-hidden="true">08</span></a>
+    <div class="sheet-row"><span class="mono">Theme</span><button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" style="width:auto;padding:0 16px;font-family:var(--mono);font-size:13px"><span data-theme-name>Light</span></button></div>
+  </div>
+</header>
+
+<main id="main">
+  <article class="post" aria-labelledby="post-h">
+    <header class="wrap post-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">I let six AI personas argue about a stock</li></ol></nav>
+      <p class="post-meta mono"><time datetime="2026-12-15">15 December 2026</time> · 3 min read</p>
+      <h1 class="post-title" id="post-h">I let six AI personas argue about a stock</h1>
+      <p class="post-lede">Parley is a local-first terminal app where six AI investor personas debate a stock. Why debate beats one answer, and why it is for learning only.</p>
+      <ul class="pills" aria-label="Tags"><li class="pill">Side projects</li><li class="pill">AI</li><li class="pill">Open source</li></ul>
+    </header>
+
+    <div class="wrap post-body">
+      <aside class="toc" aria-labelledby="toc-h"><p class="toc-h mono" id="toc-h">On this page</p><ol><li><a href="#one-answer-is-a-weak-tool">One answer is a weak tool</a></li><li><a href="#how-a-debate-works">How a debate works</a></li><li><a href="#why-it-runs-on-your-machine">Why it runs on your machine</a></li><li><a href="#why-it-is-for-learning-only">Why it is for learning only</a></li></ol></aside>
+      <div class="prose">
+<p>Ask one AI model &quot;is this stock a buy?&quot; and you get one calm, confident answer. It reads well. It sounds like it knows. That is the problem.</p>
+<p>A confident answer hides the doubt. So I built <a href="https://parley.trading" rel="noopener">Parley</a>, an open-source terminal app. You type <code>parley debate $TICKER</code>. Six AI investor personas argue about the stock, and you read the whole argument, and not just the result.</p>
+<h2 id="one-answer-is-a-weak-tool"><a class="anchor" href="#one-answer-is-a-weak-tool" aria-hidden="true" tabindex="-1">#</a>One answer is a weak tool</h2>
+<p>When a person asks a model for advice, the model picks one view and defends it. The text is smooth. You cannot see what it left out.</p>
+<p>I wanted the opposite. I wanted to see the case for buying, the case for selling, and the case for doing nothing, side by side. Real investors disagree all the time. A tool that hides this disagreement teaches the wrong lesson.</p>
+<p>There is some research behind the idea. A 2023 paper, <a href="https://arxiv.org/abs/2305.14325" rel="noopener">Improving Factuality and Reasoning in Language Models through Multiagent Debate</a>, tested several model instances that argue over answers for a few rounds. The authors report better reasoning and fewer false facts than with a single answer. This paper does not prove that Parley works. It is a different task. But it matches what I felt when I used the tool.</p>
+<h2 id="how-a-debate-works"><a class="anchor" href="#how-a-debate-works" aria-hidden="true" tabindex="-1">#</a>How a debate works</h2>
+<p>Each of the six personas looks at the stock from its own angle, the way a different type of investor would. Each one gives a view, BUY, SELL or HOLD, and a confidence number.</p>
+<p>Then the app combines them into one verdict. The app weights the verdict by confidence. A persona that says BUY with 0.72 counts for more than a persona that says HOLD with 0.54.</p>
+<p>Here is the part I care about most. The app shows dissent. If one persona says SELL while four others say BUY or HOLD, you see that SELL, with its reasons. The average does not erase it.</p>
+<p>I think this is the honest way to show a score. A single number looks precise. The spread behind it tells you how much to trust it.</p>
+<!-- AUTHOR: add a real example of a debate where one persona's dissent changed how you saw a stock, or a case where the personas were clearly wrong. Name the ticker only if you are happy to make it public. --><h2 id="why-it-runs-on-your-machine"><a class="anchor" href="#why-it-runs-on-your-machine" aria-hidden="true" tabindex="-1">#</a>Why it runs on your machine</h2>
+<p>Parley is local-first. It runs in your terminal, and your list of stocks stays with you. I did not want an account, a server, or a feed of what people look at.</p>
+<p>A watchlist says a lot about a person. I treat it as private data, and the simplest way to protect it is to not collect it. This is the same rule I use for my other projects. Privacy is a product decision that comes first, not a feature you add later.</p>
+<p>I use the terminal for a plain reason. It is fast, it works with the keyboard, and it keeps the screen free of charts that look like advice. I explain more about how I choose tools for side projects in <a href="/blog/building-a-side-project-with-ai/">this earlier post</a>.</p>
+<h2 id="why-it-is-for-learning-only"><a class="anchor" href="#why-it-is-for-learning-only" aria-hidden="true" tabindex="-1">#</a>Why it is for learning only</h2>
+<p>Parley is educational. It does not give financial advice. I want to be very clear about this, and the app says it too.</p>
+<p>Language models do not know the future. They can be wrong with great confidence. Six wrong personas that agree are still wrong, only louder. A confidence number from a model is not a probability that you can bet on.</p>
+<p>So I use the tool to ask better questions. Why does one persona fear this company? What would have to be true for the bull case to work? Then I go and read the company filings myself. If you use Parley, do the same.</p>
+<!-- AUTHOR: add one honest limit you found while building it, for example a time the verdict looked too neat or the personas copied each other. --><p>I am not sure the debate format is the best one. It costs more model calls than a single answer, and the personas can drift toward the same opinion. This is a real weakness, and I keep testing it.</p>
+<p>If you try Parley and it breaks, or the debate is dull, tell me. You can reach me <a href="/#contact">here</a>.</p>
+
+      </div>
+    </div>
+
+    <footer class="wrap post-end">
+      <div class="author card">
+        <svg class="logo author-logo" aria-hidden="true"><use href="#k-mark"/></svg>
+        <div>
+          <p class="author-name">Written by <a href="/">Kostiantyn Denysov</a></p>
+          <p class="p">Technical Lead in Berlin. I write about release engineering, developer experience and building software with AI.</p>
+          <div class="author-row">
+            <a class="btn btn-primary btn-sm" href="https://cal.com/kostiantyn-denysov-soycqg/15min?user=kostiantyn-denysov-soycqg&amp;overlayCalendar=true" target="_blank" rel="noopener">Book a 15-minute call</a>
+            <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/denysovkos/" target="_blank" rel="noopener me">Follow on LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="share">
+        <span class="mono muted">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fdenysov.me%2Fblog%2Fi-let-six-ai-personas-argue-about-a-stock%2F" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://x.com/intent/post?url=https%3A%2F%2Fdenysov.me%2Fblog%2Fi-let-six-ai-personas-argue-about-a-stock%2F&amp;text=I%20let%20six%20AI%20personas%20argue%20about%20a%20stock" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a>
+        <a href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fdenysov.me%2Fblog%2Fi-let-six-ai-personas-argue-about-a-stock%2F&amp;t=I%20let%20six%20AI%20personas%20argue%20about%20a%20stock" target="_blank" rel="noopener">Hacker News <span aria-hidden="true">↗</span></a>
+        <button type="button" class="contact-btn" data-share data-share-url="https://denysov.me/blog/i-let-six-ai-personas-argue-about-a-stock/" data-share-title="I let six AI personas argue about a stock">Copy link</button>
+        <span class="share-status mono" role="status" aria-live="polite"></span>
+      </div>
+    </footer>
+  </article>
+
+  <nav class="wrap post-nav" aria-label="Older and newer posts">
+    <a class="post-nav-a" href="/blog/code-review-when-half-the-code-is-ai-written/" rel="prev"><span class="mono muted">← Older</span><span>Code review when half the code is AI-written</span></a>
+    <span></span>
+  </nav>
+
+  <section class="sec" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="sec-head"><p class="label">Keep reading</p><h2 class="h2" id="more-h">More posts</h2></div>
+      <div class="posts">
+<article class="post-card">
+  <p class="post-card-meta mono"><time datetime="2026-11-08">8 November 2026</time> · 4 min read</p>
+  <h3 class="post-card-title"><a href="/blog/building-a-side-project-with-ai/">How I build side projects with AI: 7 rules that work</a></h3>
+  <p class="p">How I build real side projects with AI coding tools, and what I recommend. Keep the scope small, write the spec first, test everything, and stay the engineer.</p>
+  <ul class="pills" aria-label="Tags"><li class="pill">AI</li><li class="pill">Side projects</li><li class="pill">Engineering</li></ul>
+</article>
+<article class="post-card">
+  <p class="post-card-meta mono"><time datetime="2026-12-08">8 December 2026</time> · 4 min read</p>
+  <h3 class="post-card-title"><a href="/blog/code-review-when-half-the-code-is-ai-written/">Code review when half the code is AI-written</a></h3>
+  <p class="p">AI-written diffs look clean and pass the tests, so syntax review finds little. How I review intent instead, with one small example of a bug that hides well.</p>
+  <ul class="pills" aria-label="Tags"><li class="pill">Code review</li><li class="pill">AI</li><li class="pill">Engineering</li></ul>
+</article>
+<article class="post-card">
+  <p class="post-card-meta mono"><time datetime="2026-11-24">24 November 2026</time> · 5 min read</p>
+  <h3 class="post-card-title"><a href="/blog/who-learns-to-code-when-ai-writes-the-code/">Who learns to code when AI writes the code?</a></h3>
+  <p class="p">AI writes the easy code that junior developers used to learn on. What teams lose when nobody struggles with the basics, and what tech leads can do.</p>
+  <ul class="pills" aria-label="Tags"><li class="pill">AI</li><li class="pill">Engineering</li><li class="pill">Mentoring</li></ul>
+</article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><div class="foot-grid">
+    <div class="foot-a"><div><p class="mono">Berlin · <span data-clock>CET</span></p><p>Europe/Berlin</p></div></div>
+    <div class="foot-b"><p><a href="/blog/feed.xml">Subscribe via RSS</a> · <a href="/">denysov.me</a></p><p class="edu">Posts are my own views, not those of my employer.</p></div>
+    <div class="foot-c"><p>Made with 💛💙 by Mr. K.</p></div>
+  </div></div>
+</footer>
+</body>
+</html>
