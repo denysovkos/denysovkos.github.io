@@ -12,6 +12,7 @@
 <!-- blog:start -->
 ## Blog
 - [All posts](https://denysov.me/blog/): Short, practical posts on release engineering, developer experience, engineering leadership and building with AI. By Kostiantyn Denysov, Berlin.
+- [Health data is not ad data](https://denysov.me/blog/health-data-is-not-ad-data/) (2026-12-22): Why a migraine diary must be privacy-first, what that means in plain words, and the questions to ask before you trust any health app with your data.
 - [I let six AI personas argue about a stock](https://denysov.me/blog/i-let-six-ai-personas-argue-about-a-stock/) (2026-12-15): Parley is a local-first terminal app where six AI investor personas debate a stock. Why debate beats one answer, and why it is for learning only.
 - [Code review when half the code is AI-written](https://denysov.me/blog/code-review-when-half-the-code-is-ai-written/) (2026-12-08): AI-written diffs look clean and pass the tests, so syntax review finds little. How I review intent instead, with one small example of a bug that hides well.
 - [Database migrations without downtime, explained simply](https://denysov.me/blog/database-migrations-without-downtime-explained-simply/) (2026-12-01): Rename a column without an outage. The expand and contract pattern in four steps, with a small PostgreSQL example and the mistakes that cause downtime.

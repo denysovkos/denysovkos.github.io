@@ -5,10 +5,57 @@
   <id>https://denysov.me/blog/</id>
   <link rel="self" type="application/atom+xml" href="https://denysov.me/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://denysov.me/blog/"/>
-  <updated>2026-12-15T09:00:00+01:00</updated>
+  <updated>2026-12-22T09:00:00+01:00</updated>
   <author><name>Kostiantyn Denysov</name><uri>https://denysov.me/</uri></author>
   <icon>https://denysov.me/icon-192.png</icon>
   <rights>© Kostiantyn Denysov</rights>
+  <entry>
+    <title>Health data is not ad data</title>
+    <id>https://denysov.me/blog/health-data-is-not-ad-data/</id>
+    <link rel="alternate" type="text/html" href="https://denysov.me/blog/health-data-is-not-ad-data/"/>
+    <published>2026-12-22T09:00:00+01:00</published>
+    <updated>2026-12-22T09:00:00+01:00</updated>
+    <summary>Why a migraine diary must be privacy-first, what that means in plain words, and the questions to ask before you trust any health app with your data.</summary>
+    <category term="Privacy"/>
+    <category term="Health tech"/>
+    <category term="Migraine.Club"/>
+    <content type="html">&lt;p&gt;A migraine diary entry is small. A date, a time, how bad the pain was, what you took. It looks harmless. It is one of the most personal things you can type into a phone.&lt;/p&gt;
+&lt;p&gt;I build &lt;a href=&quot;https://www.migraine.club&quot; rel=&quot;noopener&quot;&gt;Migraine.Club&lt;/a&gt;, a migraine diary. I decided on day one that it would be privacy-first. This post explains why I think every health app should start there, and what &amp;quot;privacy-first&amp;quot; means without the marketing.&lt;/p&gt;
+&lt;p&gt;This is not medical advice. Talk to your doctor. It is not legal advice either. I am an engineer, not a lawyer.&lt;/p&gt;
+&lt;h2 id=&quot;one-entry-two-apps&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#one-entry-two-apps&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;/a&gt;One entry, two apps&lt;/h2&gt;
+&lt;p&gt;Here is a made-up example. On a Tuesday at 6:40 in the morning, you log an attack. Pain 8 of 10. You took a tablet and stayed home from work.&lt;/p&gt;
+&lt;p&gt;Now imagine two apps that store this entry.&lt;/p&gt;
+&lt;p&gt;The first app earns money from ads. It has a few tracking tools inside it, because that is how ad-funded apps measure their marketing. Each tool reports events such as &amp;quot;user opened the app&amp;quot; or &amp;quot;user logged an attack&amp;quot;. The event goes out with a device ID, and sometimes with an email address.&lt;/p&gt;
+&lt;p&gt;The second app earns money from its users, or from nobody yet. It has no reason to send that event anywhere. The entry goes to the place that shows it back to you, and to your doctor if you ask.&lt;/p&gt;
+&lt;p&gt;The two apps can look the same on the screen. The difference is in a file of code that you never see.&lt;/p&gt;
+&lt;h2 id=&quot;why-this-is-not-paranoia&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#why-this-is-not-paranoia&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;/a&gt;Why this is not paranoia&lt;/h2&gt;
+&lt;p&gt;This risk is real, and there are public cases.&lt;/p&gt;
+&lt;p&gt;In 2023 the US Federal Trade Commission took action against GoodRx, a service for medicine prices. The &lt;a href=&quot;https://www.ftc.gov/system/files/ftc_gov/pdf/goodrx_complaint_for_permanent_injunction_civil_penalties_and_other_relief.pdf&quot; rel=&quot;noopener&quot;&gt;FTC complaint&lt;/a&gt; says that the company shared health information with advertising platforms, after it promised not to. GoodRx agreed to a civil penalty of $1.5 million and did not admit wrongdoing.&lt;/p&gt;
+&lt;p&gt;In the same year, the FTC &lt;a href=&quot;https://www.ftc.gov/news-events/news/press-releases/2023/07/ftc-gives-final-approval-order-banning-betterhelp-sharing-sensitive-health-data-advertising&quot; rel=&quot;noopener&quot;&gt;finalised an order against BetterHelp&lt;/a&gt;, an online therapy service. The FTC said that the company shared data from health questionnaires with advertisers. The order includes $7.8 million for refunds and a ban on sharing health data for advertising.&lt;/p&gt;
+&lt;p&gt;I don&amp;#39;t think the people at these companies woke up and decided to sell secrets. I think the leaks came from normal marketing tools, added one by one, with nobody asking what each tool sees. That is the part that worries me. It is an easy mistake.&lt;/p&gt;
+&lt;h2 id=&quot;in-europe-the-law-already-agrees&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#in-europe-the-law-already-agrees&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;/a&gt;In Europe, the law already agrees&lt;/h2&gt;
+&lt;p&gt;I live and work in Berlin, so I care about the European rules too. The &lt;a href=&quot;https://eur-lex.europa.eu/eli/reg/2016/679/oj&quot; rel=&quot;noopener&quot;&gt;GDPR&lt;/a&gt; puts health data in a special group. Article 9 says that, in general, nobody may process it. Then it lists narrow exceptions, such as explicit consent for a clear purpose.&lt;/p&gt;
+&lt;p&gt;In plain words, health data is not like your shoe size. The law treats it as a special risk. I think product teams should do the same, also outside Europe, also when nobody checks.&lt;/p&gt;
+&lt;h2 id=&quot;what-privacy-first-means-to-me&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#what-privacy-first-means-to-me&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;/a&gt;What privacy-first means to me&lt;/h2&gt;
+&lt;p&gt;&amp;quot;Privacy-first&amp;quot; is easy to write on a landing page. Here is what I think it must mean in the product.&lt;/p&gt;
+&lt;p&gt;First, the app collects only what the feature needs. A migraine diary needs dates, pain and medicine. It does not need your contacts or your location in the background.&lt;/p&gt;
+&lt;p&gt;Second, no third party sees health events. If you need numbers about how people use the app, count them without health details and without a personal ID. &amp;quot;Someone opened the app&amp;quot; is enough. &amp;quot;This person logged a level 8 attack&amp;quot; is not something a marketing tool needs to know.&lt;/p&gt;
+&lt;p&gt;Third, the user decides who sees the data. A doctor summary is useful because the person chooses to show it. Sharing is an action that the user takes, not a default.&lt;/p&gt;
+&lt;p&gt;Fourth, the user can leave. Export your data, delete your account, and the data really goes away.&lt;/p&gt;
+&lt;p&gt;None of this is hard engineering. It is a decision that you make early. In my first post I wrote that &lt;a href=&quot;https://denysov.me/blog/building-a-side-project-with-ai/&quot;&gt;privacy is one of the decisions I don&amp;#39;t give to the AI&lt;/a&gt;. It is also a decision I don&amp;#39;t give to the marketing plan.&lt;/p&gt;
+&lt;!-- AUTHOR: add one or two concrete privacy decisions you made in Migraine.Club (for example what you chose not to collect, or which analytics you refused), only if you want them public. --&gt;&lt;h2 id=&quot;questions-to-ask-any-health-app&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#questions-to-ask-any-health-app&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;/a&gt;Questions to ask any health app&lt;/h2&gt;
+&lt;p&gt;You don&amp;#39;t need to read source code to protect yourself. Ask these questions before you trust an app with your health:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;How does the app earn money? If the answer is ads, be careful.&lt;/li&gt;
+&lt;li&gt;Does the privacy policy name the companies that receive your data?&lt;/li&gt;
+&lt;li&gt;Can you use the app without an account linked to social media?&lt;/li&gt;
+&lt;li&gt;Can you export your data and delete your account?&lt;/li&gt;
+&lt;li&gt;Does the app ask for permissions that its features do not need?&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If an answer is vague, that is an answer too.&lt;/p&gt;
+&lt;p&gt;I think a person on their worst day should not also worry about who reads their diary. That is the bar I set for Migraine.Club, and I am happy if you check me against it. Do you use a health app that does this well? &lt;a href=&quot;https://denysov.me/#contact&quot;&gt;Tell me&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <title>I let six AI personas argue about a stock</title>
     <id>https://denysov.me/blog/i-let-six-ai-personas-argue-about-a-stock/</id>

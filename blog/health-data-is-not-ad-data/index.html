@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health data is not ad data: privacy-first health apps</title>
+<meta name="description" content="Why a migraine diary must be privacy-first, what that means in plain words, and the questions to ask before you trust any health app with your data.">
+<meta name="author" content="Kostiantyn Denysov">
+<meta name="keywords" content="health app privacy, privacy-first health app, migraine diary privacy, health data advertising, GDPR health data, Migraine.Club">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://denysov.me/blog/health-data-is-not-ad-data/">
+<link rel="alternate" type="application/atom+xml" title="Blog · Kostiantyn Denysov" href="https://denysov.me/blog/feed.xml">
+<link rel="sitemap" type="application/xml" href="https://denysov.me/sitemap.xml">
+<link rel="me" href="https://www.linkedin.com/in/denysovkos/">
+<link rel="me" href="https://github.com/denysovkos">
+<meta name="theme-color" content="#FAF8F4">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://denysov.me/blog/health-data-is-not-ad-data/">
+<meta property="og:site_name" content="Kostiantyn Denysov">
+<meta property="og:title" content="Health data is not ad data">
+<meta property="og:description" content="Why a migraine diary must be privacy-first, what that means in plain words, and the questions to ask before you trust any health app with your data.">
+<meta property="og:image" content="https://denysov.me/blog/health-data-is-not-ad-data/og.png">
+<meta property="og:image:secure_url" content="https://denysov.me/blog/health-data-is-not-ad-data/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Health data is not ad data, a post by Kostiantyn Denysov">
+<meta property="article:published_time" content="2026-12-22T09:00:00+01:00">
+<meta property="article:modified_time" content="2026-12-22T09:00:00+01:00">
+<meta property="article:author" content="https://denysov.me/">
+<meta property="article:section" content="Privacy">
+<meta property="article:tag" content="Privacy">
+<meta property="article:tag" content="Health tech">
+<meta property="article:tag" content="Migraine.Club">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Health data is not ad data">
+<meta name="twitter:description" content="Why a migraine diary must be privacy-first, what that means in plain words, and the questions to ask before you trust any health app with your data.">
+<meta name="twitter:image" content="https://denysov.me/blog/health-data-is-not-ad-data/og.png">
+<meta name="twitter:image:alt" content="Health data is not ad data, a post by Kostiantyn Denysov">
+<meta name="twitter:label1" content="Reading time">
+<meta name="twitter:data1" content="4 min read">
+<meta name="twitter:label2" content="Written by">
+<meta name="twitter:data2" content="Kostiantyn Denysov">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<script>
+/* Applies a saved manual theme before first paint, flags JS for reveal styles. */
+(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/blog.css">
+<script src="/script.js" defer></script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://denysov.me/blog/health-data-is-not-ad-data/#article",
+   "headline": "Health data is not ad data",
+   "alternativeHeadline": "Health data is not ad data: privacy-first health apps",
+   "description": "Why a migraine diary must be privacy-first, what that means in plain words, and the questions to ask before you trust any health app with your data.",
+   "url": "https://denysov.me/blog/health-data-is-not-ad-data/",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://denysov.me/blog/health-data-is-not-ad-data/"
+   },
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://denysov.me/blog/health-data-is-not-ad-data/og.png",
+    "width": 1200,
+    "height": 630
+   },
+   "datePublished": "2026-12-22T09:00:00+01:00",
+   "dateModified": "2026-12-22T09:00:00+01:00",
+   "author": {
+    "@id": "https://denysov.me/#person",
+    "name": "Kostiantyn Denysov",
+    "url": "https://denysov.me/"
+   },
+   "publisher": {
+    "@id": "https://denysov.me/#person"
+   },
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://denysov.me/blog/#blog",
+    "name": "Blog · Kostiantyn Denysov",
+    "url": "https://denysov.me/blog/"
+   },
+   "inLanguage": "en",
+   "articleSection": "Privacy",
+   "keywords": "health app privacy, privacy-first health app, migraine diary privacy, health data advertising, GDPR health data, Migraine.Club",
+   "wordCount": 904,
+   "timeRequired": "PT4M"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://denysov.me/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://denysov.me/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Health data is not ad data",
+     "item": "https://denysov.me/blog/health-data-is-not-ad-data/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://denysov.me/#person",
+   "name": "Kostiantyn Denysov",
+   "url": "https://denysov.me/",
+   "image": "https://denysov.me/og.png",
+   "jobTitle": "Technical Lead",
+   "sameAs": [
+    "https://www.linkedin.com/in/denysovkos/",
+    "https://github.com/denysovkos"
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="blog">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="k-mark" viewBox="0 0 48 48">
+    <mask id="k-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+      <rect width="48" height="48" fill="#fff"/>
+      <rect x="12" y="10" width="6.5" height="28" fill="#000"/>
+      <polygon points="21,24 31,10 38.5,10 28.5,24 38.5,38 31,38" fill="#000"/>
+    </mask>
+    <rect width="48" height="48" rx="12" fill="var(--logo-tile)" mask="url(#k-cut)"/>
+    <rect x="36" y="8" width="4" height="4" fill="#7AA2FF"/>
+    <rect x="36" y="36" width="4" height="4" fill="#F5C542"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="brand" href="/">
+      <svg class="logo" aria-hidden="true"><use href="#k-mark"/></svg>
+      <span class="brand-name"><b>K. Denysov</b><span><i>&gt;_</i> technical lead</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="navlink" href="/#work">Work</a>
+      <a class="navlink" href="/#experience">Experience</a>
+      <a class="navlink" href="/#projects">Projects</a>
+      <a class="navlink is-active" href="/blog/" aria-current="true">Blog</a>
+      <a class="navlink" href="/#contact">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <button class="icon-btn theme-head" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" href="https://cal.com/kostiantyn-denysov-soycqg/15min?user=kostiantyn-denysov-soycqg&amp;overlayCalendar=true" target="_blank" rel="noopener">Book a call</a>
+      <button class="icon-btn menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="sheet">Menu</button>
+    </div>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <a href="/#work"><span>Work</span><span class="mono muted" aria-hidden="true">01</span></a>
+    <a href="/#experience"><span>Experience</span><span class="mono muted" aria-hidden="true">03</span></a>
+    <a href="/#projects"><span>Projects</span><span class="mono muted" aria-hidden="true">04</span></a>
+    <a href="/blog/"><span>Blog</span><span class="mono muted" aria-hidden="true">07</span></a>
+    <a href="/#contact"><span>Contact</span><span class="mono muted" aria-hidden="true">08</span></a>
+    <div class="sheet-row"><span class="mono">Theme</span><button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" style="width:auto;padding:0 16px;font-family:var(--mono);font-size:13px"><span data-theme-name>Light</span></button></div>
+  </div>
+</header>
+
+<main id="main">
+  <article class="post" aria-labelledby="post-h">
+    <header class="wrap post-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li aria-current="page">Health data is not ad data</li></ol></nav>
+      <p class="post-meta mono"><time datetime="2026-12-22">22 December 2026</time> · 4 min read</p>
+      <h1 class="post-title" id="post-h">Health data is not ad data</h1>
+      <p class="post-lede">Why a migraine diary must be privacy-first, what that means in plain words, and the questions to ask before you trust any health app with your data.</p>
+      <ul class="pills" aria-label="Tags"><li class="pill">Privacy</li><li class="pill">Health tech</li><li class="pill">Migraine.Club</li></ul>
+    </header>
+
+    <div class="wrap post-body">
+      <aside class="toc" aria-labelledby="toc-h"><p class="toc-h mono" id="toc-h">On this page</p><ol><li><a href="#one-entry-two-apps">One entry, two apps</a></li><li><a href="#why-this-is-not-paranoia">Why this is not paranoia</a></li><li><a href="#in-europe-the-law-already-agrees">In Europe, the law already agrees</a></li><li><a href="#what-privacy-first-means-to-me">What privacy-first means to me</a></li><li><a href="#questions-to-ask-any-health-app">Questions to ask any health app</a></li></ol></aside>
+      <div class="prose">
+<p>A migraine diary entry is small. A date, a time, how bad the pain was, what you took. It looks harmless. It is one of the most personal things you can type into a phone.</p>
+<p>I build <a href="https://www.migraine.club" rel="noopener">Migraine.Club</a>, a migraine diary. I decided on day one that it would be privacy-first. This post explains why I think every health app should start there, and what &quot;privacy-first&quot; means without the marketing.</p>
+<p>This is not medical advice. Talk to your doctor. It is not legal advice either. I am an engineer, not a lawyer.</p>
+<h2 id="one-entry-two-apps"><a class="anchor" href="#one-entry-two-apps" aria-hidden="true" tabindex="-1">#</a>One entry, two apps</h2>
+<p>Here is a made-up example. On a Tuesday at 6:40 in the morning, you log an attack. Pain 8 of 10. You took a tablet and stayed home from work.</p>
+<p>Now imagine two apps that store this entry.</p>
+<p>The first app earns money from ads. It has a few tracking tools inside it, because that is how ad-funded apps measure their marketing. Each tool reports events such as &quot;user opened the app&quot; or &quot;user logged an attack&quot;. The event goes out with a device ID, and sometimes with an email address.</p>
+<p>The second app earns money from its users, or from nobody yet. It has no reason to send that event anywhere. The entry goes to the place that shows it back to you, and to your doctor if you ask.</p>
+<p>The two apps can look the same on the screen. The difference is in a file of code that you never see.</p>
+<h2 id="why-this-is-not-paranoia"><a class="anchor" href="#why-this-is-not-paranoia" aria-hidden="true" tabindex="-1">#</a>Why this is not paranoia</h2>
+<p>This risk is real, and there are public cases.</p>
+<p>In 2023 the US Federal Trade Commission took action against GoodRx, a service for medicine prices. The <a href="https://www.ftc.gov/system/files/ftc_gov/pdf/goodrx_complaint_for_permanent_injunction_civil_penalties_and_other_relief.pdf" rel="noopener">FTC complaint</a> says that the company shared health information with advertising platforms, after it promised not to. GoodRx agreed to a civil penalty of $1.5 million and did not admit wrongdoing.</p>
+<p>In the same year, the FTC <a href="https://www.ftc.gov/news-events/news/press-releases/2023/07/ftc-gives-final-approval-order-banning-betterhelp-sharing-sensitive-health-data-advertising" rel="noopener">finalised an order against BetterHelp</a>, an online therapy service. The FTC said that the company shared data from health questionnaires with advertisers. The order includes $7.8 million for refunds and a ban on sharing health data for advertising.</p>
+<p>I don&#39;t think the people at these companies woke up and decided to sell secrets. I think the leaks came from normal marketing tools, added one by one, with nobody asking what each tool sees. That is the part that worries me. It is an easy mistake.</p>
+<h2 id="in-europe-the-law-already-agrees"><a class="anchor" href="#in-europe-the-law-already-agrees" aria-hidden="true" tabindex="-1">#</a>In Europe, the law already agrees</h2>
+<p>I live and work in Berlin, so I care about the European rules too. The <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" rel="noopener">GDPR</a> puts health data in a special group. Article 9 says that, in general, nobody may process it. Then it lists narrow exceptions, such as explicit consent for a clear purpose.</p>
+<p>In plain words, health data is not like your shoe size. The law treats it as a special risk. I think product teams should do the same, also outside Europe, also when nobody checks.</p>
+<h2 id="what-privacy-first-means-to-me"><a class="anchor" href="#what-privacy-first-means-to-me" aria-hidden="true" tabindex="-1">#</a>What privacy-first means to me</h2>
+<p>&quot;Privacy-first&quot; is easy to write on a landing page. Here is what I think it must mean in the product.</p>
+<p>First, the app collects only what the feature needs. A migraine diary needs dates, pain and medicine. It does not need your contacts or your location in the background.</p>
+<p>Second, no third party sees health events. If you need numbers about how people use the app, count them without health details and without a personal ID. &quot;Someone opened the app&quot; is enough. &quot;This person logged a level 8 attack&quot; is not something a marketing tool needs to know.</p>
+<p>Third, the user decides who sees the data. A doctor summary is useful because the person chooses to show it. Sharing is an action that the user takes, not a default.</p>
+<p>Fourth, the user can leave. Export your data, delete your account, and the data really goes away.</p>
+<p>None of this is hard engineering. It is a decision that you make early. In my first post I wrote that <a href="/blog/building-a-side-project-with-ai/">privacy is one of the decisions I don&#39;t give to the AI</a>. It is also a decision I don&#39;t give to the marketing plan.</p>
+<!-- AUTHOR: add one or two concrete privacy decisions you made in Migraine.Club (for example what you chose not to collect, or which analytics you refused), only if you want them public. --><h2 id="questions-to-ask-any-health-app"><a class="anchor" href="#questions-to-ask-any-health-app" aria-hidden="true" tabindex="-1">#</a>Questions to ask any health app</h2>
+<p>You don&#39;t need to read source code to protect yourself. Ask these questions before you trust an app with your health:</p>
+<ul>
+<li>How does the app earn money? If the answer is ads, be careful.</li>
+<li>Does the privacy policy name the companies that receive your data?</li>
+<li>Can you use the app without an account linked to social media?</li>
+<li>Can you export your data and delete your account?</li>
+<li>Does the app ask for permissions that its features do not need?</li>
+</ul>
+<p>If an answer is vague, that is an answer too.</p>
+<p>I think a person on their worst day should not also worry about who reads their diary. That is the bar I set for Migraine.Club, and I am happy if you check me against it. Do you use a health app that does this well? <a href="/#contact">Tell me</a>.</p>
+
+      </div>
+    </div>
+
+    <footer class="wrap post-end">
+      <div class="author card">
+        <svg class="logo author-logo" aria-hidden="true"><use href="#k-mark"/></svg>
+        <div>
+          <p class="author-name">Written by <a href="/">Kostiantyn Denysov</a></p>
+          <p class="p">Technical Lead in Berlin. I write about release engineering, developer experience and building software with AI.</p>
+          <div class="author-row">
+            <a class="btn btn-primary btn-sm" href="https://cal.com/kostiantyn-denysov-soycqg/15min?user=kostiantyn-denysov-soycqg&amp;overlayCalendar=true" target="_blank" rel="noopener">Book a 15-minute call</a>
+            <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/denysovkos/" target="_blank" rel="noopener me">Follow on LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="share">
+        <span class="mono muted">Share</span>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fdenysov.me%2Fblog%2Fhealth-data-is-not-ad-data%2F" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://x.com/intent/post?url=https%3A%2F%2Fdenysov.me%2Fblog%2Fhealth-data-is-not-ad-data%2F&amp;text=Health%20data%20is%20not%20ad%20data" target="_blank" rel="noopener">X <span aria-hidden="true">↗</span></a>
+        <a href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fdenysov.me%2Fblog%2Fhealth-data-is-not-ad-data%2F&amp;t=Health%20data%20is%20not%20ad%20data" target="_blank" rel="noopener">Hacker News <span aria-hidden="true">↗</span></a>
+        <button type="button" class="contact-btn" data-share data-share-url="https://denysov.me/blog/health-data-is-not-ad-data/" data-share-title="Health data is not ad data">Copy link</button>
+        <span class="share-status mono" role="status" aria-live="polite"></span>
+      </div>
+    </footer>
+  </article>
+
+  <nav class="wrap post-nav" aria-label="Older and newer posts">
+    <a class="post-nav-a" href="/blog/i-let-six-ai-personas-argue-about-a-stock/" rel="prev"><span class="mono muted">← Older</span><span>I let six AI personas argue about a stock</span></a>
+    <span></span>
+  </nav>
+
+  <section class="sec" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="sec-head"><p class="label">Keep reading</p><h2 class="h2" id="more-h">More posts</h2></div>
+      <div class="posts">
+<article class="post-card">
+  <p class="post-card-meta mono"><time datetime="2026-11-17">17 November 2026</time> · 4 min read</p>
+  <h3 class="post-card-title"><a href="/blog/hit-6-midas-and-msq-21-in-plain-words/">HIT-6, MIDAS and MSQ-21 in plain words</a></h3>
+  <p class="p">Your neurologist may hand you three short questionnaires. Here is what HIT-6, MIDAS and MSQ measure, how they are scored, and why a diary helps.</p>
+  <ul class="pills" aria-label="Tags"><li class="pill">Migraine</li><li class="pill">Health tech</li><li class="pill">Migraine.Club</li></ul>
+</article>
+<article class="post-card">
+  <p class="post-card-meta mono"><time datetime="2026-12-15">15 December 2026</time> · 3 min read</p>
+  <h3 class="post-card-title"><a href="/blog/i-let-six-ai-personas-argue-about-a-stock/">I let six AI personas argue about a stock</a></h3>
+  <p class="p">Parley is a local-first terminal app where six AI investor personas debate a stock. Why debate beats one answer, and why it is for learning only.</p>
+  <ul class="pills" aria-label="Tags"><li class="pill">Side projects</li><li class="pill">AI</li><li class="pill">Open source</li></ul>
+</article>
+<article class="post-card">
+  <p class="post-card-meta mono"><time datetime="2026-12-08">8 December 2026</time> · 4 min read</p>
+  <h3 class="post-card-title"><a href="/blog/code-review-when-half-the-code-is-ai-written/">Code review when half the code is AI-written</a></h3>
+  <p class="p">AI-written diffs look clean and pass the tests, so syntax review finds little. How I review intent instead, with one small example of a bug that hides well.</p>
+  <ul class="pills" aria-label="Tags"><li class="pill">Code review</li><li class="pill">AI</li><li class="pill">Engineering</li></ul>
+</article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><div class="foot-grid">
+    <div class="foot-a"><div><p class="mono">Berlin · <span data-clock>CET</span></p><p>Europe/Berlin</p></div></div>
+    <div class="foot-b"><p><a href="/blog/feed.xml">Subscribe via RSS</a> · <a href="/">denysov.me</a></p><p class="edu">Posts are my own views, not those of my employer.</p></div>
+    <div class="foot-c"><p>Made with 💛💙 by Mr. K.</p></div>
+  </div></div>
+</footer>
+</body>
+</html>
