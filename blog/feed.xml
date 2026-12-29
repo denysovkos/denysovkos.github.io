@@ -5,10 +5,62 @@
   <id>https://denysov.me/blog/</id>
   <link rel="self" type="application/atom+xml" href="https://denysov.me/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://denysov.me/blog/"/>
-  <updated>2026-12-22T09:00:00+01:00</updated>
+  <updated>2026-12-29T09:00:00+01:00</updated>
   <author><name>Kostiantyn Denysov</name><uri>https://denysov.me/</uri></author>
   <icon>https://denysov.me/icon-192.png</icon>
   <rights>© Kostiantyn Denysov</rights>
+  <entry>
+    <title>Blameless incident reviews: find causes, not people</title>
+    <id>https://denysov.me/blog/blameless-incident-reviews-find-causes-not-people/</id>
+    <link rel="alternate" type="text/html" href="https://denysov.me/blog/blameless-incident-reviews-find-causes-not-people/"/>
+    <published>2026-12-29T09:00:00+01:00</published>
+    <updated>2026-12-29T09:00:00+01:00</updated>
+    <summary>How to run a blameless incident review: the questions that work, the ones that don't, and how to turn lessons into changes that people really finish.</summary>
+    <category term="Incident reviews"/>
+    <category term="Engineering"/>
+    <category term="Release engineering"/>
+    <content type="html">&lt;p&gt;Every incident has a person near the start of the timeline. Someone ran the command, merged the change or clicked the button. The fastest way to close the review is to write that person&amp;#39;s name next to the word &amp;quot;cause&amp;quot;.&lt;/p&gt;
+&lt;p&gt;I think this is the worst thing a team can do after an outage. It feels like progress. It teaches nothing.&lt;/p&gt;
+&lt;h2 id=&quot;why-the-name-is-the-wrong-answer&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#why-the-name-is-the-wrong-answer&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;/a&gt;Why the name is the wrong answer&lt;/h2&gt;
+&lt;p&gt;Say an engineer ran a bad migration. If the review stops there, the fix is &amp;quot;be more careful&amp;quot;. Nobody can test that fix. It also does not stop the next engineer from running the same migration.&lt;/p&gt;
+&lt;p&gt;A better question is why the system let one command do so much damage. Maybe the staging data was too small to show the problem. Maybe no check looked at the lock time. Maybe the runbook was old.&lt;/p&gt;
+&lt;p&gt;These causes are about the system, so you can change them. A person who is afraid of blame will do something else instead. They will hide the mistake, skip the report or delay the fix. Then you lose the facts, and the facts are the only thing a review gives you.&lt;/p&gt;
+&lt;p&gt;This idea is not new. The Google SRE book has a whole chapter on &lt;a href=&quot;https://sre.google/sre-book/postmortem-culture/&quot; rel=&quot;noopener&quot;&gt;postmortem culture&lt;/a&gt;. It says a blameless postmortem assumes that everyone acted with good intent, using the information they had. Etsy wrote about the same idea in its post on &lt;a href=&quot;https://www.etsy.com/codeascraft/blameless-postmortems/&quot; rel=&quot;noopener&quot;&gt;blameless postmortems and a just culture&lt;/a&gt;. Both are short and worth reading.&lt;/p&gt;
+&lt;h2 id=&quot;blameless-does-not-mean-nobody-is-responsible&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#blameless-does-not-mean-nobody-is-responsible&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;/a&gt;Blameless does not mean nobody is responsible&lt;/h2&gt;
+&lt;p&gt;Some managers worry about this. They hear &amp;quot;blameless&amp;quot; and think &amp;quot;no consequences&amp;quot;. I don&amp;#39;t read it that way.&lt;/p&gt;
+&lt;p&gt;People still own the follow-up work. People still explain what they did and why. The difference is the question. &amp;quot;Why did you do that?&amp;quot; sounds like a trial. &amp;quot;What did you see at that moment?&amp;quot; sounds like a witness who wants to help.&lt;/p&gt;
+&lt;p&gt;One more point. If someone ignores the same safe rule again and again, that is a different conversation, and it is not an incident review. Keep the two apart.&lt;/p&gt;
+&lt;h2 id=&quot;the-questions-i-use&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#the-questions-i-use&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;/a&gt;The questions I use&lt;/h2&gt;
+&lt;p&gt;I run the review as a conversation, not as a presentation. I write the questions on the first slide and keep them short. These are the ones that work best for me:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;What did we know at each step, and where did we learn it?&lt;/li&gt;
+&lt;li&gt;What did the dashboards and alerts show at that time?&lt;/li&gt;
+&lt;li&gt;What made this action look reasonable when we took it?&lt;/li&gt;
+&lt;li&gt;Where did we get lucky?&lt;/li&gt;
+&lt;li&gt;Which part of the process helped us the most?&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The third question does most of the work. If an action looked reasonable to a smart person, then the system made the wrong choice look right. That is the thing to fix.&lt;/p&gt;
+&lt;p&gt;The fourth question is the one people skip. A bad outage that ended fast because one person happened to be awake is a warning. Luck is not a plan.&lt;/p&gt;
+&lt;p&gt;I avoid &amp;quot;why&amp;quot; questions about people. &amp;quot;Why didn&amp;#39;t you check the logs?&amp;quot; gets a defence. &amp;quot;What would have shown us the problem earlier?&amp;quot; gets an idea.&lt;/p&gt;
+&lt;h2 id=&quot;how-i-run-the-hour&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#how-i-run-the-hour&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;/a&gt;How I run the hour&lt;/h2&gt;
+&lt;p&gt;I keep the same shape every time. It is dull on purpose.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Write the timeline first, before the meeting. Use timestamps from chat, alerts and deploy logs. Do not use memory.&lt;/li&gt;
+&lt;li&gt;Read the timeline together and fix mistakes. Do not discuss causes yet.&lt;/li&gt;
+&lt;li&gt;Ask the questions above. Write down every contributing factor, not one root cause.&lt;/li&gt;
+&lt;li&gt;Pick a small number of actions. Give each one an owner and a date.&lt;/li&gt;
+&lt;li&gt;Share the written review with the whole team, including people who were not in the room.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;I don&amp;#39;t believe in a single &amp;quot;root cause&amp;quot;. In my experience, an incident needs several conditions at once. Each one alone was harmless. Sidney Dekker makes the same point in his book &lt;a href=&quot;https://www.routledge.com/The-Field-Guide-to-Understanding-Human-Error/Dekker/p/book/9781472439055&quot; rel=&quot;noopener&quot;&gt;The Field Guide to Understanding Human Error&lt;/a&gt;. I am not sure every incident fits this view, but most of the ones I have seen did.&lt;/p&gt;
+&lt;!-- AUTHOR: add one real incident you reviewed (no company name, no people names). What was the first &quot;cause&quot; the team suggested, and what did the review find instead? --&gt;&lt;h2 id=&quot;make-the-lessons-real&quot;&gt;&lt;a class=&quot;anchor&quot; href=&quot;#make-the-lessons-real&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;#&lt;/a&gt;Make the lessons real&lt;/h2&gt;
+&lt;p&gt;A review that ends with a document is a failed review. The document is not the point. The change is the point.&lt;/p&gt;
+&lt;p&gt;Here is a test. Pick one action and ask if this problem can still happen in three months. If the action says &amp;quot;be more careful&amp;quot; or &amp;quot;improve communication&amp;quot;, the answer is no, because nobody can verify it. Replace it with something that a person can finish and a colleague can check.&lt;/p&gt;
+&lt;p&gt;Add an alert. Add a test. Change a default. Remove a manual step. Keep the list short.&lt;/p&gt;
+&lt;p&gt;Three actions that ship beat ten that rot in a ticket queue. I also look at the old reviews every few months. If the same kind of incident comes back, the earlier actions were too weak.&lt;/p&gt;
+&lt;p&gt;My job today is close to this topic. I work on release engineering, and blameless incident reviews are part of it. I think they are the cheapest tool a team has for getting better. You only need an hour, a timeline and a rule that nobody is on trial.&lt;/p&gt;
+&lt;p&gt;What does your team do in the first five minutes after an outage? &lt;a href=&quot;https://denysov.me/#contact&quot;&gt;Tell me&lt;/a&gt;.&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <title>Health data is not ad data</title>
     <id>https://denysov.me/blog/health-data-is-not-ad-data/</id>
